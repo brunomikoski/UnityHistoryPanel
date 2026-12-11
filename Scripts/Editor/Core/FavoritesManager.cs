@@ -5,6 +5,10 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
+#if UNITY_6000_5_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
+
 namespace BrunoMikoski.SelectionHistory
 {
     [Serializable]
@@ -23,6 +27,9 @@ namespace BrunoMikoski.SelectionHistory
         public FavoriteEntry[] entries;
     }
 
+    #if UNITY_6000_5_OR_NEWER
+    [NoAutoStaticsCleanup]
+    #endif
     internal static class FavoritesManager
     {
         private static string ManualKey = "FavoritesManual";
